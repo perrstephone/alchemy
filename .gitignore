@@ -1,0 +1,14 @@
+.env
+creds.json
+*.sqlite
+*.sqlite3
+*.db
+instance/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+htmlcov/
+.coverage
+

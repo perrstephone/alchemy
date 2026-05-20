@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Classifieds</p>
+    <h1>Connectors</h1>
+    <p>Credentials, authorizations, imports, and sync notices from each bureau.</p>
+  </div>
+</section>
+
+<section class="connector-list">
+  {% for account in accounts %}
+  <article class="connector">
+    <div class="connector-head">
+      <div>
+        <h2>{{ account.display_name }}</h2>
+        <p>{{ account.auth_type.replace("_", " ") }} / {{ account.status.replace("_", " ") }}</p>
+      </div>
+      <form method="post" action="{{ url_for('web.sync_connector', connector_name=account.name) }}">
+        <button type="submit">Sync</button>
+      </form>
+    </div>
+
+    <form class="form-grid" method="post" action="{{ url_for('web.save_credentials', connector_name=account.name) }}">
+      {% if account.name == "spotify" %}
+      <label>Client ID<input name="client_id" placeholder="Spotify client ID"></label>
+      {% else %}
+      <label>API key<input name="api_key" placeholder="Optional official API key"></label>
+      <label>API secret<input name="api_secret" placeholder="Optional API secret"></label>
+      {% endif %}
+      <button type="submit">Save credentials</button>
+    </form>
+
+    {% if account.name == "spotify" %}
+    <form method="post" action="{{ url_for('web.spotify_connect') }}">
+      <button type="submit">Start Spotify OAuth</button>
+    </form>
+    {% endif %}
+
+    <form class="form-grid" method="post" enctype="multipart/form-data" action="{{ url_for('web.import_connector', connector_name=account.name) }}">
+      <label>CSV or JSON import<input type="file" name="import_file" accept=".csv,.json"></label>
+      <button type="submit">Import file</button>
+    </form>
+
+    {% if account.last_error %}
+    <p class="error">{{ account.last_error }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

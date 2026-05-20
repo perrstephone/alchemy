@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alchemy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="edition-line">
+        <span>Local Data Edition</span>
+        <span>Private Circulation</span>
+        <span>Established 2026</span>
+      </div>
+      <a class="brand" href="{{ url_for('web.dashboard') }}">
+        <span>Alchemy</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('web.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('web.connectors') }}">Connectors</a>
+      </nav>
+    </header>
+    <main class="shell">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <section class="notice">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
